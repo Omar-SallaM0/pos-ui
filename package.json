@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "build:desktop": "ng build --base-href / && (if exist ..\\Pos.Desktop\\wwwroot rmdir /S /Q ..\\Pos.Desktop\\wwwroot) && xcopy /E /I /Y /Q dist\\pos-ui\\browser ..\\Pos.Desktop\\wwwroot"
   },
   "private": true,
   "dependencies": {

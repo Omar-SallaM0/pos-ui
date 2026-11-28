@@ -1,0 +1,114 @@
+<div class="page">
+  @if (error()) { <div class="alert">{{ error() }}</div> }
+
+  @if (loading() && !data()) {
+    <div class="kpis">
+      @for (i of [1, 2, 3, 4, 5, 6]; track i) { <div class="skeleton"></div> }
+    </div>
+  } @else {
+  @if (data(); as d) {
+
+    <div class="toolbar">
+      @if (isDev && d.productsCount === 0) {
+        <button class="btn primary" (click)="seedDemo()">تحميل بيانات تجريبية</button>
+      }
+      <button class="btn" (click)="load()">
+        <app-icon name="refresh" [size]="16" /> تحديث
+      </button>
+    </div>
+
+    <section class="kpis">
+      @for (c of cards(); track c.label) {
+        <div class="kpi tone-{{ c.tone }}">
+          <div class="kpi-icon"><app-icon [name]="c.icon" [size]="24" /></div>
+          <div>
+            <div class="kpi-label">{{ c.label }}</div>
+            <div class="kpi-value">{{ c.value }}<small>{{ c.unit }}</small></div>
+            <div class="kpi-hint">{{ c.hint }}</div>
+          </div>
+        </div>
+      }
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h3>مبيعات آخر 7 أيام</h3>
+        <div class="bars">
+          @for (p of d.last7Days; track p.date) {
+            <div class="bar-col">
+              <div class="plot">
+                <div class="bar" [style.height.%]="barHeight(p.total)">
+                  <span class="tip">{{ money(p.total) }} {{ currency }}</span>
+                </div>
+              </div>
+              <span class="bar-label">{{ dayName(p.date) }}</span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>الأكثر مبيعاً هذا الشهر</h3>
+        @if (d.topProducts.length === 0) {
+          <p class="empty">لا توجد مبيعات هذا الشهر</p>
+        } @else {
+          <ul class="list">
+            @for (t of d.topProducts; track t.name) {
+              <li>
+                <div class="row">
+                  <span>{{ t.name }}</span>
+                  <strong>{{ t.quantity }} قطعة</strong>
+                </div>
+                <div class="progress"><div [style.width.%]="topWidth(t.quantity)"></div></div>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </section>
+
+    <section class="grid2 reverse">
+      <div class="card">
+        <h3>آخر الفواتير</h3>
+        @if (d.recentInvoices.length === 0) {
+          <p class="empty">لا توجد فواتير بعد</p>
+        } @else {
+          <table>
+            <thead>
+              <tr><th>الفاتورة</th><th>العميل</th><th>الوقت</th><th>الإجمالي</th></tr>
+            </thead>
+            <tbody>
+              @for (r of d.recentInvoices; track r.number) {
+                <tr>
+                  <td class="mono">{{ r.number }}</td>
+                  <td>{{ r.customer }}</td>
+                  <td class="muted">{{ when(r.date) }}</td>
+                  <td><strong>{{ money(r.total) }}</strong> {{ currency }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+
+      <div class="card">
+        <h3>نواقص المخزون</h3>
+        @if (d.lowStock.length === 0) {
+          <p class="empty">المخزون تمام</p>
+        } @else {
+          <ul class="list">
+            @for (p of d.lowStock; track p.id) {
+              <li class="row">
+                <span>{{ p.name }}</span>
+                <span class="badge" [class.out]="p.quantity === 0">
+                  {{ p.quantity === 0 ? 'نفد' : p.quantity + ' متبقي' }}
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </section>
+  }
+}
+</div>

@@ -1,0 +1,42 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div>
+        <strong>Pos System</strong>
+        <small>المبيعات والمخزون</small>
+      </div>
+    </div>
+
+    <nav>
+      @for (item of nav; track item.path) {
+        <a [routerLink]="item.path" routerLinkActive="active">
+          <app-icon [name]="item.icon" />
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <button class="logout" (click)="logout()">
+      <app-icon name="logout" />
+      <span>تسجيل خروج</span>
+    </button>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1>{{ title() }}</h1>
+        <span class="date">{{ today }}</span>
+      </div>
+      <div class="user">
+        <span class="avatar">A</span>
+        <span>admin</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

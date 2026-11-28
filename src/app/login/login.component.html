@@ -1,0 +1,26 @@
+<div class="wrap" dir="rtl">
+  <form class="card" (ngSubmit)="submit()">
+    <h2>{{ isFirstRun() ? 'اختر كلمة المرور' : 'تسجيل الدخول' }}</h2>
+
+    <label>
+      اسم المستخدم
+      <input type="text" dir="ltr" class="readonly" [value]="username" readonly tabindex="-1" />
+    </label>
+
+    <label>
+      كلمة المرور
+      <input type="password" name="password" [(ngModel)]="password" required autofocus />
+    </label>
+
+    @if (isFirstRun()) {
+      <label>
+        تأكيد كلمة المرور
+        <input type="password" name="confirm" [(ngModel)]="confirm" required />
+      </label>
+    }
+
+    @if (error()) { <p class="error">{{ error() }}</p> }
+
+    <button type="submit">{{ isFirstRun() ? 'حفظ ودخول' : 'دخول' }}</button>
+  </form>
+</div>
